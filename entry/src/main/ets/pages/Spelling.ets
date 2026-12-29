@@ -17,6 +17,7 @@ struct Spelling {
   @State IsRight:boolean = false
   @State Text:string=''
   @State counter:number=10
+  private timerId: number = -1
   @State Scores:number=0
   @StorageLink('Words') Words: WordInfo[]=[]
   @StorageLink('WordBookName') WordBookName: string=''
@@ -33,7 +34,7 @@ struct Spelling {
       this.SpellingBest = value
       console.log("模拟器SpellingBest",this.SpellingBest)
     })
-    setInterval(()=>{
+    this.timerId = setInterval(()=>{
       if(this.IsActive&&this.counter>0){
         this.counter--
       }else{
@@ -46,6 +47,7 @@ struct Spelling {
     },1000)
   }
   aboutToDisappear(): void {
+    clearInterval(this.timerId)
     console.log("模拟器Learn aboutToDisappear")
     this.WordsFavorite.filter((item, index) => this.WordsFavorite.indexOf(item) === index);
     DataPersistence.putNumberArray(this.WordBookName+'Favorite',this.WordsFavorite,getContext(this))
